@@ -1,0 +1,31 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Laravel Server",
+            "type": "shell",
+            "command": ".\\run-server.bat",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Start MySQL Server",
+            "type": "shell",
+            "command": ".\\start-mysql.bat",
+            "problemMatcher": []
+        },
+        {
+            "label": "Stop MySQL Server",
+            "type": "shell",
+            "command": ".\\stop-mysql.bat",
+            "problemMatcher": []
+        }
+    ]
+}
