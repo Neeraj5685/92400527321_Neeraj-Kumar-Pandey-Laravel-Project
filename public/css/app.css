@@ -1,0 +1,198 @@
+:root {
+    --primary-navy: #0f172a;
+    --navy-blue: #1e3a8a;
+    --royal-blue: #2563eb;
+    --light-blue: #eff6ff;
+    --accent-blue: #3b82f6;
+    --surface-bg: #f8fafc;
+    --card-border: #e2e8f0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--surface-bg);
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1 0 auto;
+}
+
+/* Navbar Branding */
+.navbar-brand-custom {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff !important;
+}
+
+.navbar-navy {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+/* Sidebar Styles */
+.admin-sidebar {
+    background-color: #0f172a;
+    min-height: calc(100vh - 60px);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.admin-sidebar .nav-link {
+    color: #cbd5e1;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: #ffffff;
+    background-color: #1e3a8a;
+}
+
+.admin-sidebar .nav-link i {
+    font-size: 1.1rem;
+    width: 24px;
+}
+
+/* Cards & Statistics */
+.card-custom {
+    border: 1px solid var(--card-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    background-color: #ffffff;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 0.4em 0.85em;
+    font-weight: 600;
+    border-radius: 9999px;
+    font-size: 0.825rem;
+    letter-spacing: 0.3px;
+    text-transform: capitalize;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.badge-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.badge-approved, .badge-active {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.badge-rejected, .badge-revoked {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.badge-expired {
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+}
+
+/* Digital Bus Pass Card */
+.bus-pass-card {
+    max-width: 650px;
+    margin: 0 auto;
+    border: 2px solid #1e3a8a;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(30, 58, 138, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.bus-pass-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: white;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 3px solid #3b82f6;
+}
+
+.pass-photo-box {
+    width: 110px;
+    height: 125px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    overflow: hidden;
+    background: #f1f5f9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pass-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pass-qr-box {
+    padding: 8px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    display: inline-block;
+}
+
+/* Print Friendly Styles */
+@media print {
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    nav, .admin-sidebar, footer, .no-print, .btn, .breadcrumb, .alert {
+        display: none !important;
+    }
+
+    .main-content, .container, .row, .col-12 {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .bus-pass-card {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: 2px solid #000000 !important;
+        page-break-inside: avoid;
+        margin: 20px auto !important;
+    }
+
+    .bus-pass-header {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

@@ -1,0 +1,46 @@
+@echo off
+setlocal enabledelayedexpansion
+
+echo ========================================================
+echo   Checking Laragon MySQL on port 3306...
+echo ========================================================
+
+:: 1. Check if port 3306 is already listening
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$c = New-Object System.Net.Sockets.TcpClient; try { $c.Connect('127.0.0.1', 3306); $c.Close(); exit 0 } catch { exit 1 }"
+if %ERRORLEVEL% EQU 0 (
+    echo [OK] MySQL is already running and listening on port 3306.
+    goto :check_db
+)
+
+:: 2. If not running, start MySQL in a background process
+echo Starting Laragon MySQL Server on port 3306...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysqld.exe' -ArgumentList '--defaults-file=C:\laragon\bin\mysql\mysql-8.4.3-winx64\my.ini --standalone' -WorkingDirectory 'C:\laragon\bin\mysql\mysql-8.4.3-winx64' -WindowStyle Hidden"
+
+:: 3. Actively wait and verify port 3306 is listening (up to 8 attempts)
+echo Waiting for MySQL to initialize on port 3306...
+set ATTEMPTS=0
+:wait_loop
+set /a ATTEMPTS+=1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Sleep -Milliseconds 800"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$c = New-Object System.Net.Sockets.TcpClient; try { $c.Connect('127.0.0.1', 3306); $c.Close(); exit 0 } catch { exit 1 }"
+if %ERRORLEVEL% EQU 0 goto :started_ok
+if %ATTEMPTS% LSS 8 goto :wait_loop
+
+echo [ERROR] MySQL did not start on port 3306 within 8 seconds.
+echo Please check the error log at: C:\laragon\data\mysql-8.4\LAPTOP-DRV5HDDM.err
+exit /b 1
+
+:started_ok
+echo [SUCCESS] MySQL Server is now running on port 3306!
+
+:check_db
+echo Testing connection to bus_pass_db...
+"C:\laragon\bin\php\php-8.3.36-Win32-vs16-x64\php.exe" -r "try { new PDO('mysql:host=127.0.0.1;port=3306;dbname=bus_pass_db', 'root', ''); echo '[SUCCESS] Database bus_pass_db is connected and ready!' . PHP_EOL; } catch (Exception $e) { echo '[ERROR] ' . $e->getMessage() . PHP_EOL; exit(1); }"
+if %ERRORLEVEL% NEQ 0 (
+    echo Failed to connect to bus_pass_db.
+    exit /b 1
+)
+
+echo ========================================================
+echo   Ready! You can now run: php artisan serve
+echo ========================================================
